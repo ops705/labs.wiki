@@ -123,8 +123,3 @@ Your professor will review your page directly; the screenshots are a backup in c
 '''Your professor will not check your lab until the screenshot has been submitted.'''
 
 Make sure to shut down your virtual machines when you're done!
-
-[[Category:OPS705]]
-[[Category:OPS705 Labs]]
-[[Category:Digital Classroom]]
-[[Category:Winter 2022]]
