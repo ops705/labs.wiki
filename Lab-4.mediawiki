@@ -7,7 +7,7 @@ If you encounter technical issues, please contact your professor via e-mail or i
 
 === Minimum Requirements ===
 Before beginning, you must have: 
-# Successfully completed [[Lab_3 | Lab 3]]
+# Successfully completed [[Lab-3 | Lab 3]]
 # Watched the Week 5 video lecture
 # Read through the Week 5 slides, and have them handy as a reference for concepts
 # Your Azure-based Linux VM
