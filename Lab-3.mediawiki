@@ -7,7 +7,7 @@ If you encounter technical issues, please contact your professor via e-mail or i
 
 === Minimum Requirements ===
 Before beginning, you must have: 
-# Successfully completed [[OPS705_Lab_2 | Lab 2]]
+# Successfully completed [[Lab-2 | Lab 2]]
 # Watched the Week 3 video lecture
 # Read through the Week 3 slides, and have them handy as a reference for concepts
 # Your Seneca Azure login credentials
@@ -51,8 +51,3 @@ Your professor will review your VMs directly; the screenshots are a backup in ca
 '''Your professor will not check your lab until the screenshots have been submitted.'''
 
 Make sure to fully stop your VMs when you're done!
-
-[[Category:OPS705]]
-[[Category:OPS705 Labs]]
-[[Category:Digital Classroom]]
-[[Category:Winter 2022]]
