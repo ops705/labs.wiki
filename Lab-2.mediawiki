@@ -7,7 +7,7 @@ If you encounter technical issues, please contact your professor via e-mail or i
 
 === Minimum Requirements ===
 Before beginning, you must have: 
-# Successfully completed [[OPS705_Lab_1 | Lab 1]]
+# Successfully completed [[Lab-1 | Lab 1]]
 # Watched the Week 2 video lecture
 # Read through the Week 2 slides, and have them handy as a reference for concepts
 # Your Seneca Azure login credentials
