@@ -240,7 +240,8 @@ As mentioned, we want to change what port the system uses to allow incoming SSH 
 # If it has, save your new rules: <code>sudo service iptables save</code>
 
 == Part 4: Modifying the SSH Service Listen Port ==
-{{Admon/caution|WARNING: Failure to follow the steps in Part 4 ''properly and carefully'' will result in losing access to your Linux VM.|If that happens, you’ll need to delete the VM and recreate it.}}
+WARNING: Failure to follow the steps in Part 4 ''properly and carefully'' will result in losing access to your Linux VM.
+If that happens, you’ll need to delete the VM and recreate it.
 In this section, you will change what port the SSH service listens on for new connections.
 
 === The Two-Terminal System ===
@@ -269,18 +270,20 @@ Make sure to follow this method during ''Investigation 2'' and ''Investigation 3
 
 == Part 5: Using SSH Keypairs ==
 
-{{Admon/caution|WARNING: Failure to follow the steps in Part 5 ''properly and carefully'' will result in losing access to your Linux VM.|If that happens, you’ll need to delete the VM and recreate it.}}
+WARNING: Failure to follow the steps in Part 5 ''properly and carefully'' will result in losing access to your Linux VM.
+If that happens, you’ll need to delete the VM and recreate it.
 You will generate an SSH keypair on your Linux VM and copy your public key onto your personal computer.
 
 === Switching to SSH keypair authentication: ===
 # First, download and install Filezilla on your personal computer.
 # On your Linux VM as a regular user, generate your SSH keypair (accept all defaults): <code>ssh-keygen</code>
-# Install the new keys on the system: <code>ssh-copy-id localhost</code>
-# Using Filezilla on your personal computer, log into the Linux VM and download your new public key:
+# Install the new keys on the system: <code>ssh-copy-id -p 22222 localhost</code>
+# Using Filezilla on your personal computer, log into the Linux VM and download your new '''private key''':
 #* On Windows, store the downloaded key here: <code>C:\Users\[yoursenecaid]\.ssh\</code>
 #* On Mac, store the downloaded key here: <code>~/.ssh/</code>
 # With a second terminal, verify that you can login to your VM's SSH from your personal computer without a password (keypair authentication). Do not move on to the next step until you’re sure.
 #* Login the same way as before. If you aren't asked for a password, then keypair authentication has succeeded.
+#* '''If you are still being asked for a password when you log in, then public key authentication is not working. DO NOT MOVE ONTO THE NEXT PART UNTIL THIS IS FIXED. You will break your VM.'''
 
 === Disabling SSH password authentication: ===
 # Make sure you have two SSH separate terminals connected to you Azure Linux VM.
