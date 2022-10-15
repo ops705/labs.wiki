@@ -164,15 +164,11 @@ As mentioned during our lecture and throughout this lab, using resources respons
 Your total allowed resource allocation has been restricted for this course. This means you can only have two VMs (or services) at a time. If you have two already, you won't be able to add another until you delete one.
 
 = Lab Submission =
-Submit to Blackboard's ''Lab Submission'' section full-desktop screenshots (PNG/JPG) of the following:
+When complete, show your instructor the following in-class::
 # Your view of the OPS705 DevTest Labs Overview blade.
 # The Azure ''Overview'' blade for your '''Windows Server''' VM.
 # The Azure ''Overview'' blade for your '''CentOS''' VM.
-# A full desktop screenshot of the text file created for your Windows VM, open in Notepad.
-# A screenshot of your CentOS remote SSH session after running the command: <code>hostnamectl</code>
-
-Your professor will review your VMs directly; the screenshots are a backup in case of catastrophic issues.
-
-'''Your professor will not check your lab until the screenshots have been submitted.'''
+# The text file created for your Windows VM, open in Notepad.
+# Your CentOS remote SSH session after running the command: <code>hostnamectl</code>
 
 Make sure to fully stop your VMs when you're done!
