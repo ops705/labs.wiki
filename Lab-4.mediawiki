@@ -45,6 +45,8 @@ Finally, modify the main page. Currently, it's displaying the default Apache spl
 # In your local browser, refresh the page. If your changes show up, you're done!
 
 = INVESTIGATION 2: Setting Up A Web Server on Windows Server 2019=
+'''Due to a bug in Azure, the Windows Server 2022 VM we set up will not work with this lab. Create a new VM using the ''Windows Server 2019 (Gen 2)'' image on Azure with the same settings as the Windows Server in Lab 1.'''
+
 Setting up an Internet Information Services web server on an Azure VM is incredibly easy, especially in contrast to the Apache setup.
 
 == Part 1: Updating and Securing Windows Server 2019 ==
@@ -74,7 +76,7 @@ Setting up an Internet Information Services web server on an Azure VM is incredi
 # In the new window in the ''Connections'' menu column on the left, expand the '''Sites''' folder and click on '''Default Web Site'''.
 # In the ''Actions'' menu column on the right, click '''Explore'''. This will open a new folder where your IIS web pages are stored.
 # Right-click anywhere in that window, click '''New > Text Document'''. Name it '''index.html'''.
-# Open the text file, and write the same HTML code as Investigation 1, changing the title tag to: ''OPS705 IIS Web Server - Winter 2022''.
+# Open the text file, and write the same HTML code as Investigation 1, changing the title tag to: ''OPS705 IIS Web Server - Fall 2022''.
 # Refresh your browser page from ''Part 2''. You should see your new code.
 # On your host computer, open a browser and navigate to the URL you used to remotely connect to your Windows Server VM. Unlike the Linux Server in Lab 3, the web page you created does not appear. We still have some work to do.
 
@@ -94,9 +96,9 @@ In this investigation, you'll set up your Linux Server VM to forward requests to
 == Part 2: Port Forwarding Using NAT ==
 # Remote into your Windows Server VM, open Command Prompt, and run <code>ipconfig</code> Write down the 10.x.x.x IP address displayed.
 # Remote SSH into your Linux Server VM, and elevate to root.
-# Confirm you can access the IIS web server on your Linux VM by running: <code>curl '''IP-address-from-step-1'''</code> If you see plain HTML code displayed, move to the next step.
+# Confirm you can access the IIS web server on your Linux VM by running: <code>curl IP-address-from-step-1</code> If you see plain HTML code displayed, move to the next step.
 # We're going to be working with the NAT table. Let's look at the NAT rules listing with the following command: <code>iptables -t nat -nvL --line</code>
-# Set up a port forwarding rule so all requests to sent your Linux VM on port 8080 get forwarded to your Windows VM on port 80. Run the following: <code>iptables -t nat -A PREROUTING -p tcp --dport 8080 -j DNAT --to-destination ''windows-server-ip-from-step-1'':80</code>
+# Set up a port forwarding rule so all requests to sent your Linux VM on port 8080 get forwarded to your Windows VM on port 80. Run the following: <code>iptables -t nat -A PREROUTING -p tcp --dport 8080 -j DNAT --to-destination windows-server-ip-from-step-1:80</code>
 # Set up NAT for all forwarded traffic: <code>iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE</code>
 # Confirm your new NAT table rules with the command from Step 4.
 
@@ -111,15 +113,11 @@ In this investigation, you'll set up your Linux Server VM to forward requests to
 # Now that you know your new rules work, '''save your new rules'''!
 
 = Lab Submission =
-Submit to Blackboard full-desktop screenshots (PNG/JPG) of the following:
+When complete, show your instructor the following in-class::
 
 # Browser window showing the Linux Apache page (on your local computer, not displayed on your VM).
 # Browser window showing the Windows IIS page (on your local computer, not displayed on your VM).
 # SSH session window with your iptables rules listed.
 # SSH session window with your iptables NAT table rules listed.
-
-Your professor will review your page directly; the screenshots are a backup in case of catastrophic issues.
-
-'''Your professor will not check your lab until the screenshot has been submitted.'''
 
 Make sure to shut down your virtual machines when you're done!
